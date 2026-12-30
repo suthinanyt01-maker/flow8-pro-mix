@@ -144,7 +144,7 @@ function getOrCreateClientId(forceNew = false): Uint8Array {
 function isNativeIosBridge(): boolean {
   return (
     typeof window !== 'undefined' &&
-    Boolean(window.flow8NativeBle && window.webkit?.messageHandlers?.flow8Ble)
+    Boolean(window.webkit?.messageHandlers?.flow8Ble)
   );
 }
 

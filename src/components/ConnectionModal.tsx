@@ -35,7 +35,7 @@ interface ConnectionModalProps {
 
 function detectIpadSafariWithoutBle(): boolean {
   if (typeof navigator === 'undefined') return false;
-  if (typeof window !== 'undefined' && window.flow8NativeBle) return false;
+  if (typeof window !== 'undefined' && (window.flow8NativeBle || window.webkit?.messageHandlers?.flow8Ble)) return false;
   const ua = navigator.userAgent;
   const isIos = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   return isIos && !('bluetooth' in navigator);
@@ -75,6 +75,7 @@ export const ConnectionModal: React.FC<ConnectionModalProps> = ({
   };
 
   const isIpadNoBle = detectIpadSafariWithoutBle();
+  const isNativeIos = typeof window !== 'undefined' && Boolean(window.flow8NativeBle);
 
   return (
     <div className="modal-backdrop" onClick={onClose}>
@@ -105,7 +106,7 @@ export const ConnectionModal: React.FC<ConnectionModalProps> = ({
             <div className="conn-card-head">
               <div className="conn-title">
                 {bleStatus === 'connected' ? <BluetoothConnected size={18} className="accent-cyan" /> : <Bluetooth size={18} />}
-                <span>Bluetooth LE (ไร้สาย — iPad / Windows)</span>
+                <span>{isNativeIos ? 'Bluetooth LE (Native iPad CoreBluetooth)' : 'Bluetooth LE (ไร้สาย — iPad / Windows)'}</span>
               </div>
               <span className={`status-badge status-${bleStatus}`}>
                 {bleStatus === 'connected' && 'เชื่อมต่อแล้ว'}

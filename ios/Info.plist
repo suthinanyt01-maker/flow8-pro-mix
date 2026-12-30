@@ -26,6 +26,10 @@
   <string>FLOW 8 Pro ใช้ Bluetooth เพื่อเชื่อมต่อและซิงก์ค่าสองทางแบบ Realtime กับมิกเซอร์ Behringer FLOW 8</string>
   <key>NSBluetoothPeripheralUsageDescription</key>
   <string>FLOW 8 Pro ใช้ Bluetooth เพื่อเชื่อมต่อและซิงก์ค่าสองทางแบบ Realtime กับมิกเซอร์ Behringer FLOW 8</string>
+  <key>UIBackgroundModes</key>
+  <array>
+    <string>bluetooth-central</string>
+  </array>
   <key>UIStatusBarStyle</key>
   <string>UIStatusBarStyleLightContent</string>
   <key>UIViewControllerBasedStatusBarAppearance</key>

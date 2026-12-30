@@ -8,3 +8,5 @@ ios/build
 ios/Payload
 ios/FLOW8Pro.xcodeproj
 ios/*.ipa
+
+ipa/

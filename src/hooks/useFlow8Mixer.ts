@@ -242,7 +242,8 @@ function applyHardwareUpdates(prev: MixerState, updates: HardwareUpdate[]): Mixe
 export function useFlow8Mixer() {
   const [state, setState] = useState<MixerState>(loadSavedState);
   const [bleStatus, setBleStatus] = useState<BleStatus>(
-    typeof window !== 'undefined' && (window.flow8NativeBle || 'bluetooth' in navigator)
+    typeof window !== 'undefined' &&
+      (window.flow8NativeBle || window.webkit?.messageHandlers?.flow8Ble || 'bluetooth' in navigator)
       ? 'off'
       : 'unsupported',
   );

@@ -50,9 +50,11 @@ jobs:
             CODE_SIGN_IDENTITY="" \
             build
 
-      - name: Package FLOW8Pro.ipa
+      - name: Verify Info.plist and package FLOW8Pro.ipa
         working-directory: ios
         run: |
+          plutil -p build/Build/Products/Release-iphoneos/FLOW8Pro.app/Info.plist
+          plutil -p build/Build/Products/Release-iphoneos/FLOW8Pro.app/Info.plist | grep -q "NSBluetoothAlwaysUsageDescription"
           rm -rf Payload FLOW8Pro.ipa
           mkdir -p Payload
           cp -R build/Build/Products/Release-iphoneos/FLOW8Pro.app Payload/FLOW8Pro.app

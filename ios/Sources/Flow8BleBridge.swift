@@ -62,6 +62,7 @@ final class Flow8BleBridge: NSObject, WKScriptMessageHandler {
         isWriting = false
 
         if central == nil {
+            emitLog("info", "เริ่มต้น CoreBluetooth CentralManager...")
             central = CBCentralManager(delegate: self, queue: .main, options: [
                 CBCentralManagerOptionShowPowerAlertKey: true
             ])
@@ -211,6 +212,16 @@ final class Flow8BleBridge: NSObject, WKScriptMessageHandler {
 
 extension Flow8BleBridge: CBCentralManagerDelegate {
     func centralManagerDidUpdateState(_ central: CBCentralManager) {
+        let stateName: String
+        switch central.state {
+        case .poweredOn: stateName = "poweredOn"
+        case .poweredOff: stateName = "poweredOff"
+        case .unauthorized: stateName = "unauthorized"
+        case .unsupported: stateName = "unsupported"
+        case .resetting: stateName = "resetting"
+        default: stateName = "unknown"
+        }
+        emitLog("info", "CoreBluetooth state: \(stateName)")
         if wantsConnection && peripheral == nil {
             beginScanIfPoweredOn()
         }
