@@ -424,15 +424,6 @@ export function decodeBleNotification(d: Uint8Array): HardwareUpdate[] {
       const bpm = (d[2] << 8) | d[3];
       return bpm >= 40 && bpm <= 300 ? [{ kind: 'tempo', bpm }] : [];
     }
-    case 0x25: {
-      // Setting: [0x25, 0x01, tag, len, val, sum]
-      if (d.length < 5) return [];
-      const tag = d[2];
-      const val = d[4] !== 0;
-      if (tag === 0x09) return [{ kind: 'inputUsbReturn', ch: 5, on: val }];
-      if (tag === 0x0a) return [{ kind: 'inputUsbReturn', ch: 6, on: val }];
-      return [];
-    }
   }
   return [];
 }
