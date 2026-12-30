@@ -5,7 +5,7 @@ import {
   lowCutHzToMidi,
 } from '../protocol/constants';
 import {
-  decodeMeterByteToNorm,
+  decodeMeterUpdate,
   encodeBusEqBand,
   encodeBusLevel,
   encodeBusLimiter,
@@ -356,10 +356,9 @@ export function useFlow8Mixer() {
         }));
       },
       onMeters: (raw) => {
-        // Official Mode 3 FADER_DB_LUT metering for 7 inputs + MAIN
-        if (raw.length >= 8) {
-          const levels = raw.slice(0, 8).map((b) => decodeMeterByteToNorm(b));
-          setMeters(levels);
+        // 0x22 payload has 12 bytes: 4 mono inputs + 3 stereo inputs (L,R each) + MAIN (L,R)
+        if (raw.length >= 12) {
+          setMeters(decodeMeterUpdate(raw));
         }
       },
       onLog: (dir, text) => addLog(dir, 'ble', text),

@@ -314,7 +314,7 @@ export const MixView: React.FC<MixViewProps> = ({
           <div className="strip-fader-area">
             <Fader
               value={activeBus.level}
-              meter={meters[7] ?? 0}
+              meter={activeBus.id === 'main' ? (meters[7] ?? 0) : 0}
               accentColor={activeLayer.color}
               muted={(activeBus.id === 'fx1' || activeBus.id === 'fx2') && state.fxMute}
               onChange={(v) => onBusLevel(activeBus.id, v)}

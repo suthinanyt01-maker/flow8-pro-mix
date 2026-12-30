@@ -8,6 +8,7 @@ import {
   eqDbToBle,
   gainToDb,
   levelToDb,
+  levelToFaderPos,
   limiterToDb,
   widthToBleByte,
 } from './constants';
@@ -59,8 +60,29 @@ export const FADER_DB_LUT: number[] = [
 export function decodeMeterByteToNorm(b: number): number {
   const db = FADER_DB_LUT[Math.max(0, Math.min(255, b))];
   if (db <= -60) return 0;
-  // Map -60 dB .. +6 dB smoothly to 0..1
-  return Math.max(0, Math.min(1, (db + 60) / 66));
+  // Align meter bar height with the console fader dB scale (-60 .. +10 dB)
+  return Math.max(0, Math.min(1, levelToFaderPos(dbToLevel(Math.min(10, db)))));
+}
+
+/**
+ * Decode 0x22 MeterUpdate payload (12 channel bytes for our 0x21 request:
+ * 0x40 CH1, 0x41 CH2, 0x42 CH3, 0x43 CH4,
+ * 0xC4 CH5/6 L+R, 0xC5 CH7/8 L+R, 0xC6 USB/BT L+R, 0xCF MAIN L+R).
+ * Returns 8 normalized meter levels: [CH1, CH2, CH3, CH4, CH5/6, CH7/8, USB/BT, MAIN].
+ */
+export function decodeMeterUpdate(raw: number[]): number[] {
+  if (raw.length < 12) return Array(8).fill(0);
+  const stereoMax = (a: number, b: number) => Math.max(decodeMeterByteToNorm(a), decodeMeterByteToNorm(b));
+  return [
+    decodeMeterByteToNorm(raw[0]),     // CH 1
+    decodeMeterByteToNorm(raw[1]),     // CH 2
+    decodeMeterByteToNorm(raw[2]),     // CH 3
+    decodeMeterByteToNorm(raw[3]),     // CH 4
+    stereoMax(raw[4], raw[5]),         // CH 5/6 (L, R)
+    stereoMax(raw[6], raw[7]),         // CH 7/8 (L, R)
+    stereoMax(raw[8], raw[9]),         // USB/BT (L, R)
+    stereoMax(raw[10], raw[11]),       // MAIN (L, R)
+  ];
 }
 
 function faderByteToMidi(b: number): number {
