@@ -172,10 +172,12 @@ export const MixView: React.FC<MixViewProps> = ({
                   >
                     <MiniEqSparkline bands={inp.eq} lowCutHz={inp.lowCutHz} color={inp.color} />
                     <div className="strip-badges">
-                      {inp.pre ? (
+                      {inp.usbReturn ? (
+                        <span className="mini-tag is-comp">{inp.ch === 5 ? 'USB 1/2' : 'USB 3/4'}</span>
+                      ) : inp.pre ? (
                         <span className="mini-tag">G{Math.round(gainToDb(inp.gain))}</span>
                       ) : (
-                        <span className="mini-tag">LINE/BT</span>
+                        <span className="mini-tag">BT/USB</span>
                       )}
                       {inp.phantom48v && <span className="mini-tag is-48v">48V</span>}
                       {inp.lowCutHz >= 20 && <span className="mini-tag is-lc">LC</span>}
