@@ -39,7 +39,8 @@ final class LocalSchemeHandler: NSObject, WKURLSchemeHandler {
                 headerFields: [
                     "Content-Type": mime,
                     "Content-Length": "\(data.count)",
-                    "Cache-Control": "no-cache"
+                    "Cache-Control": "no-cache",
+                    "Access-Control-Allow-Origin": "*"
                 ]
             )!
             urlSchemeTask.didReceive(response)
