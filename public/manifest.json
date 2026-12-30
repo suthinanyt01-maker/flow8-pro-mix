@@ -1,0 +1,18 @@
+{
+  "name": "FLOW 8 Pro Mix",
+  "short_name": "FLOW 8 Pro",
+  "description": "Web Controller for Behringer FLOW 8 Digital Mixer with Precision Custom Frequency EQ & USB Audio RTA",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0b0e14",
+  "theme_color": "#0b0e14",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

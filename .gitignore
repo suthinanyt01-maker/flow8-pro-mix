@@ -1,0 +1,10 @@
+node_modules
+dist
+.firebase
+firebase-debug.log
+.DS_Store
+ios/www
+ios/build
+ios/Payload
+ios/FLOW8Pro.xcodeproj
+ios/*.ipa
